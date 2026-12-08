@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette (brandGuidelines.png) */
+  --color-ink: #111111;          /* Jet Black */
+  --color-night: #0a1314;        /* hero black, tinted toward deep teal */
+  --color-teal: #007c7a;         /* Teal: accent + primary action */
+  --color-deep: #0d4f54;         /* Deep Teal */
+  --color-mist: #cdd5db;         /* Silver Mist */
+  --color-arctic: #f8fafb;       /* Arctic White */
+  /* Working tints derived from the brand hues, chosen for contrast */
+  --color-tide: #5fb3b0;         /* teal readable on dark (7:1+) */
+  --color-foam: #b9d6d5;         /* secondary text on deep teal */
+  --color-slate: #4a5358;        /* secondary text on arctic (7.3:1) */
+  --color-paper: #eef2f4;        /* alternate light surface */
+  --color-line: #263033;         /* hairlines on dark */
+
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-caption: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility frame {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+/* Photo captions and credits: Archivo caps. Never used as a kicker above a heading. */
+@utility caption {
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #3a4548 var(--color-night);
+    scrollbar-width: thin;
+  }
+  body {
+    @apply bg-arctic font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-teal); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
+  .dark :focus-visible { outline-color: var(--color-tide); }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  input, textarea, select { caret-color: var(--color-teal); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-night); }
+  ::-webkit-scrollbar-thumb { background: #3a4548; border: 2px solid var(--color-night); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

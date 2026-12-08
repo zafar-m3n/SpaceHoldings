@@ -1,0 +1,34 @@
+{
+  "name": "space-holdings",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "icons": "node scripts/icons.mjs",
+    "brief": "node scripts/image-brief.mjs",
+    "globe": "node scripts/globe-dots.mjs"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/poppins": "^5.3.1",
+    "@iconify/react": "^6.0.5",
+    "d3-geo": "^3.1.2",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@iconify-json/ph": "^1.2.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "topojson-client": "^3.1.0",
+    "vite": "^8.4.2",
+    "world-atlas": "^2.0.2"
+  }
+}
