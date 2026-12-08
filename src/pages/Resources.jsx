@@ -54,7 +54,7 @@ export default function Resources() {
 
       <section id="faqs" className="scroll-mt-20 bg-paper py-24 md:py-32">
         <div className="frame grid gap-14 lg:grid-cols-[1fr_1.6fr]">
-          <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">Questions, answered.</h2>
+          <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1]">Questions, answered.</h2>
           <Accordion items={faqs.map((f) => ({ title: f.q, body: f.a }))} />
         </div>
       </section>

@@ -133,7 +133,7 @@ function Footer() {
   return (
     <footer className="dark bg-night text-arctic">
       <div className="frame grid items-end gap-10 border-b border-line py-20 md:py-28 lg:grid-cols-[1.6fr_1fr]">
-        <p className="font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+        <p className="font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
           Have a brand, a product or a proposal? Let&rsquo;s talk.
         </p>
         <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -214,11 +214,19 @@ export default function Layout() {
     if (el) el.scrollIntoView({ block: 'start' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
   }
+  // Pages load on demand, so wait (up to ~2s) for the #anchor target to exist before scrolling to it.
   useEffect(() => {
     if (!hash) return
-    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+    let tries = 0
+    let t
+    const go = () => {
+      const el = document.getElementById(hash.slice(1))
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      else if (tries++ < 40) t = setTimeout(go, 50)
+    }
+    t = setTimeout(go, 80)
     return () => clearTimeout(t)
-  }, [hash])
+  }, [hash, pathname])
 
   return (
     <>

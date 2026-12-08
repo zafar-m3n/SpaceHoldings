@@ -114,7 +114,7 @@ export function Headline({ lines, as: Tag = 'h1', className = '', delay = 0.1 })
   return (
     <Tag className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.06em]">
+        <span key={i} className="-mb-[0.12em] block overflow-hidden pt-[0.04em] pb-[0.16em]">
           <motion.span
             className="block"
             initial={{ y: '105%' }}

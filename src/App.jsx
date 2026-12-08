@@ -21,7 +21,7 @@ function NotFound() {
   return (
     <section className="dark flex min-h-[80svh] items-end bg-night pt-32 pb-20 text-arctic">
       <div className="frame">
-        <Headline lines={['This page has', 'moved on.']} className="text-[clamp(2.7rem,6.6vw,5.75rem)] leading-[0.96]" />
+        <Headline lines={['This page has', 'moved on.']} className="text-[clamp(2.7rem,6.6vw,5.75rem)] leading-[1.06]" />
         <p className="mt-6 max-w-lg text-lg text-mist">It may have moved, or the address may be mistyped.</p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button to="/">Back to the home page</Button>

@@ -20,7 +20,7 @@ export function News() {
                 <Caption className="text-slate">{formatDate(lead.date)}</Caption>
                 {lead.placeholder && <PlaceholderTag />}
               </div>
-              <h2 className="mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.05] group-hover:text-teal">{lead.title}</h2>
+              <h2 className="mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.12] group-hover:text-teal">{lead.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-slate">{lead.excerpt}</p>
             </div>
           </Link>

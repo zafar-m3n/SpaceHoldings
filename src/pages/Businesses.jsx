@@ -43,7 +43,7 @@ export function BusinessDetail() {
           <Link to="/businesses" className="inline-flex items-center gap-2 text-[15px] text-mist hover:text-arctic">
             <Icon icon="ph:arrow-left" className="size-4" /> Our businesses
           </Link>
-          <Headline lines={[d.name]} className="mt-6 max-w-5xl text-[clamp(2.6rem,6.2vw,5.5rem)] leading-[0.98]" />
+          <Headline lines={[d.name]} className="mt-6 max-w-5xl text-[clamp(2.6rem,6.2vw,5.5rem)] leading-[1.06]" />
           {d.subBrand && <p className="mt-5 text-lg text-foam">Including {d.subBrand}</p>}
         </div>
       </section>
@@ -79,12 +79,9 @@ export function BusinessDetail() {
           <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)]">More from the group</h2>
           <ul className="mt-10 grid gap-8 md:grid-cols-3">
             {more.map((m) => (
-              <li key={m.slug}>
+              <li key={m.slug} className="border-t-2 border-ink pt-6">
                 <Link to={`/businesses/${m.slug}`} className="group block">
-                  <div className="overflow-hidden">
-                    <Img id={m.image} tag={false} tone="light" className="aspect-[3/2] w-full transition-transform duration-700 ease-out-quint group-hover:scale-[1.04]" />
-                  </div>
-                  <h3 className="mt-5 flex items-center justify-between gap-4 text-xl group-hover:text-teal">
+                  <h3 className="flex items-center justify-between gap-4 text-xl group-hover:text-teal">
                     {m.name}<Icon icon="ph:arrow-right" className="size-5 shrink-0" />
                   </h3>
                   <Caption className="mt-2 block text-slate">{m.focus.slice(0, 2).join(' · ')}</Caption>

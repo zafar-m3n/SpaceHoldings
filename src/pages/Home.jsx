@@ -4,7 +4,7 @@ import { site } from '@/data/site'
 import { divisionBySlug, divisions } from '@/data/divisions'
 import { news, partnerStations } from '@/data/content'
 import Globe from '@/components/Globe'
-import { Button, Caption, Headline, Img, PlaceholderTag, Photo, TextLink, ease, formatDate } from '@/components/ui'
+import { Button, Caption, Headline, PlaceholderTag, TextLink, ease, formatDate } from '@/components/ui'
 import { Feature, SectionHeading, Steps } from '@/components/blocks'
 
 const featured = ['gems-jewellery', 'fisheries-seafood', 'beauty-personal-care'].map((s) => divisionBySlug[s])
@@ -21,7 +21,7 @@ function Hero() {
         <div className="relative z-10 max-w-2xl">
           <Headline
             lines={['Connecting', 'Sri Lanka', 'with the world.']}
-            className="text-[clamp(2.9rem,6.4vw,5.75rem)] leading-[0.96]"
+            className="text-[clamp(2.9rem,6.4vw,5.75rem)] leading-[1.06]"
           />
           <motion.p
             className="mt-8 max-w-lg text-lg leading-relaxed text-mist md:text-xl"
@@ -65,7 +65,7 @@ export default function Home() {
       <section className="bg-arctic py-24 md:py-36">
         <div className="frame">
           <div className="grid gap-x-20 gap-y-12 lg:grid-cols-[1.25fr_1fr]">
-            <h2 className="text-[clamp(2.1rem,4.4vw,3.75rem)] leading-[1.04]">
+            <h2 className="text-[clamp(2.1rem,4.4vw,3.75rem)] leading-[1.1]">
               A young group with interests in nine sectors, built on one idea: Sri Lanka should trade with the world on its own terms.
             </h2>
             <div className="grid gap-6 text-lg leading-relaxed text-slate lg:pt-3">
@@ -75,17 +75,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-20 grid gap-x-16 gap-y-12 md:mt-28 lg:grid-cols-[1fr_1.2fr] lg:items-end">
-            <Photo id="about-story" alt="Business partners in a meeting" ratio="aspect-[4/5]" caption="Partnership in practice" className="text-slate" tone="light" />
-            <div className="grid gap-12">
-              <blockquote className="border-l-2 border-teal pl-8">
-                <p className="font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-medium leading-[1.2] tracking-[-0.02em]">&ldquo;{site.vision}&rdquo;</p>
-                <footer className="mt-5"><Caption className="text-slate">Our vision</Caption></footer>
-              </blockquote>
-              <div className="border-t border-ink/15 pt-8">
-                <h3 className="text-2xl">Our mission</h3>
-                <p className="mt-3 max-w-xl text-lg leading-relaxed text-slate">{site.mission}</p>
-              </div>
+          <div className="mt-20 grid gap-x-20 gap-y-12 border-t border-ink/15 pt-16 md:mt-28 lg:grid-cols-[1.25fr_1fr]">
+            <blockquote className="border-l-2 border-teal pl-8">
+              <p className="font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-medium leading-[1.25] tracking-[-0.02em]">&ldquo;{site.vision}&rdquo;</p>
+              <footer className="mt-5"><Caption className="text-slate">Our vision</Caption></footer>
+            </blockquote>
+            <div>
+              <h3 className="text-2xl">Our mission</h3>
+              <p className="mt-3 max-w-xl text-lg leading-relaxed text-slate">{site.mission}</p>
             </div>
           </div>
         </div>
@@ -131,17 +128,14 @@ export default function Home() {
       <section className="bg-arctic py-24 md:py-32">
         <div className="frame">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[1.02]">News and insights</h2>
+            <h2 className="text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[1.1]">News and insights</h2>
             <TextLink to="/news" className="text-teal">All news</TextLink>
           </div>
-          <ul className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
+          <ul className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-3">
             {latest.map((n) => (
-              <li key={n.slug}>
+              <li key={n.slug} className="border-t-2 border-ink pt-6">
                 <Link to={`/news/${n.slug}`} className="group block">
-                  <div className="overflow-hidden">
-                    <Img id={n.image} tone="light" className="aspect-[16/10] w-full transition-transform duration-700 ease-out-quint group-hover:scale-[1.04]" />
-                  </div>
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <Caption className="text-teal">{n.category}</Caption>
                     <Caption className="text-slate">{formatDate(n.date)}</Caption>
                     {n.placeholder && <PlaceholderTag />}
@@ -156,14 +150,13 @@ export default function Home() {
 
       {/* Careers */}
       <section className="bg-paper">
-        <div className="frame grid items-center gap-x-16 gap-y-10 py-20 md:py-24 lg:grid-cols-[1fr_1.1fr]">
-          <Photo id="careers-hero" alt="Team working together" ratio="aspect-[3/2]" tone="light" />
-          <div className="max-w-xl">
-            <h2 className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.04]">Grow with a growing group.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-slate">
+        <div className="frame grid items-end gap-x-16 gap-y-6 py-20 md:py-24 lg:grid-cols-[1.3fr_1fr]">
+          <h2 className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.1]">Grow with a growing group.</h2>
+          <div>
+            <p className="text-lg leading-relaxed text-slate">
               Nine sectors means room to learn, move between industries and take on real responsibility early.
             </p>
-            <TextLink to="/careers" className="mt-8 text-teal">See careers at Space Holdings</TextLink>
+            <TextLink to="/careers" className="mt-6 text-teal">See careers at Space Holdings</TextLink>
           </div>
         </div>
       </section>

@@ -70,7 +70,7 @@ We work with international brands, manufacturers, suppliers and investors throug
 | **Head office** | Colombo, Sri Lanka |
 | **Phone** | +94 11 000 0000 |
 | **WhatsApp** | +94 77 000 0000 |
-| **Email** | info@example.com |
+| **Email** | info@spaceholdings.com |
 | **Website** | www.example.com |
 
 ---

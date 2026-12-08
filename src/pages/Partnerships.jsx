@@ -21,8 +21,6 @@ export default function Partnerships() {
         tone="dark"
         lines={['Bring your brand', 'to Sri Lanka.']}
         lead="We connect international brands and manufacturers with the Sri Lankan market, and Sri Lankan products with buyers abroad."
-        photo="partnerships-hero"
-        photoAlt="Two executives shaking hands"
       />
 
       <section className="bg-arctic py-24 md:py-32">
@@ -46,10 +44,10 @@ export default function Partnerships() {
         </div>
       </section>
 
-      <section id="enquire" className="scroll-mt-20 bg-paper py-24 md:py-32">
-        <div className="frame grid gap-14 lg:grid-cols-[1fr_1.6fr]">
+      <section id="enquire" className="scroll-mt-20 bg-paper py-20 md:py-28">
+        <div className="frame grid items-start gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
           <div>
-            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">Start the conversation.</h2>
+            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1]">Start the conversation.</h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-slate">
               Tell us about the brand or product, where it is made, and the market you want to reach. The partnerships team replies by email.
             </p>
@@ -60,13 +58,15 @@ export default function Partnerships() {
             defaultTopic={topics[role] ?? ''}
             messageLabel="Tell us about the brand or proposal"
             submitLabel="Send partnership enquiry"
+            showDivision={false}
+            compact
           />
         </div>
       </section>
 
       <section className="bg-arctic py-24 md:py-32">
         <div className="frame grid gap-14 lg:grid-cols-[1fr_1.6fr]">
-          <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">Questions partners ask.</h2>
+          <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1]">Questions partners ask.</h2>
           <Accordion items={[faqs[1], faqs[2], faqs[4]].map((f) => ({ title: f.q, body: f.a }))} />
         </div>
       </section>

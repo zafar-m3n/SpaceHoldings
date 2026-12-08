@@ -31,7 +31,7 @@ export default function Careers() {
       <section className="bg-arctic py-24 md:py-32">
         <div className="frame">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">Current openings</h2>
+            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1]">Current openings</h2>
             <PlaceholderTag />
           </div>
           <ul className="mt-12 border-t border-ink/15">
@@ -49,7 +49,7 @@ export default function Careers() {
       <section id="apply" className="scroll-mt-20 bg-paper py-24 md:py-32">
         <div className="frame grid gap-14 lg:grid-cols-[1fr_1.6fr]">
           <div>
-            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">Apply, or introduce yourself.</h2>
+            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1]">Apply, or introduce yourself.</h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-slate">Choose a role, or tell us where you would fit. Add a link to your CV.</p>
           </div>
           <EnquiryForm

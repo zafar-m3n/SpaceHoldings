@@ -25,7 +25,7 @@ export const site = {
     phone: '+94 11 000 0000',
     whatsapp: '94770000000', // international format, digits only
     whatsappDisplay: '+94 77 000 0000',
-    email: 'info@example.com',
+    email: 'info@spaceholdings.com',
     hours: 'Monday to Friday, 9:00 to 17:30',
     mapQuery: 'Colombo, Sri Lanka',
   },
