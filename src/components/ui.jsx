@@ -39,8 +39,8 @@ export function Caption({ as: Tag = 'span', className = '', children, ...rest })
   return <Tag className={`caption ${className}`} {...rest}>{children}</Tag>
 }
 
-// Photos dropped into src/assets/images/<id>.webp (or .jpg/.png/.avif) are picked up automatically.
-const files = import.meta.glob('../assets/images/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' })
+// Photos dropped into src/assets/<id>.webp (or .jpg/.png/.avif) are picked up automatically.
+const files = import.meta.glob('../assets/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' })
 const photos = {}
 for (const [path, url] of Object.entries(files)) photos[path.split('/').pop().replace(/\.\w+$/, '')] = url
 

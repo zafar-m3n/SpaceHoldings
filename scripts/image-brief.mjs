@@ -4,7 +4,7 @@ import { writeFileSync, readdirSync } from 'node:fs'
 const { imageBrief } = await import('../src/data/images.js')
 
 const have = new Set(
-  readdirSync(new URL('../src/assets/images/', import.meta.url))
+  readdirSync(new URL('../src/assets/', import.meta.url))
     .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f))
     .map((f) => f.replace(/\.\w+$/, '')),
 )
@@ -12,7 +12,7 @@ const have = new Set(
 const rows = Object.entries(imageBrief)
 let md = `# Space Holdings — photo brief
 
-Save each photo as \`src/assets/images/<file name>.webp\` (JPG and PNG also work). It replaces the placeholder automatically.
+Save each photo as \`src/assets/<file name>.webp\` (JPG and PNG also work). It replaces the placeholder automatically.
 Photos are shown cropped to the ratio given, so keep the subject near the centre.
 
 **Source rules:** real photographs only (no AI-generated images) and Premium-licensed assets only (Magnific / Freepik Premium). No free assets.

@@ -1,5 +1,5 @@
 // Photo brief: every image slot on the site.
-// To add a photo, save it as  src/assets/images/<id>.webp  (about 2400 px wide; .jpg / .png also work).
+// To add a photo, save it as  src/assets/<id>.webp  (about 2400 px wide; .jpg / .png also work).
 // It replaces the placeholder automatically. Run `npm run brief` to regenerate IMAGE-BRIEF.md.
 
 // homeFeature: the photo is also cropped to a tall 4:5 frame on the home page.
