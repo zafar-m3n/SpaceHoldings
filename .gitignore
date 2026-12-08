@@ -4,3 +4,11 @@ dist
 .DS_Store
 .env
 *.zip
+
+# Local-only notes and tooling
+.claude/
+DESIGN.md
+DEVELOPMENT.md
+IMAGE-BRIEF.md
+PRODUCT.md
+.impeccable/
