@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { nav, secondaryNav, site } from '@/data/site'
 import { divisions } from '@/data/divisions'
+import { metaFor } from '@/data/seo'
 import { Button, Icon, Logo, PlaceholderTag } from '@/components/ui'
 
 function Header({ onMenu }) {
@@ -203,10 +204,41 @@ function WhatsApp() {
   )
 }
 
+// Keeps <head> in step with the page: title, description, canonical, robots and share tags.
+function setTag(selector, attr, value) {
+  let el = document.head.querySelector(selector)
+  if (value == null) return el?.remove()
+  if (!el) {
+    const [, tag, key, name] = selector.match(/^(\w+)\[(\w+)="([^"]+)"\]$/)
+    el = document.createElement(tag)
+    el.setAttribute(key, name)
+    document.head.appendChild(el)
+  }
+  el.setAttribute(attr, value)
+}
+function useHeadMeta(pathname) {
+  useEffect(() => {
+    const m = metaFor(pathname)
+    document.title = m.title
+    setTag('meta[name="description"]', 'content', m.description)
+    setTag('meta[name="robots"]', 'content', m.noindex ? 'noindex, follow' : null)
+    setTag('link[rel="canonical"]', 'href', m.noindex ? null : m.url)
+    setTag('meta[property="og:type"]', 'content', m.type)
+    setTag('meta[property="og:url"]', 'content', m.url)
+    setTag('meta[property="og:title"]', 'content', m.title)
+    setTag('meta[property="og:description"]', 'content', m.description)
+    setTag('meta[property="og:image"]', 'content', m.image)
+    setTag('meta[name="twitter:title"]', 'content', m.title)
+    setTag('meta[name="twitter:description"]', 'content', m.description)
+    setTag('meta[name="twitter:image"]', 'content', m.image)
+  }, [pathname])
+}
+
 export default function Layout() {
   const [menu, setMenu] = useState(false)
   const { pathname, hash } = useLocation()
   const outlet = useOutlet()
+  useHeadMeta(pathname)
 
   // After the outgoing page has faded, start the new one at the top (or at its #anchor).
   const onSwap = () => {

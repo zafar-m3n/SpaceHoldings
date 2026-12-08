@@ -37,7 +37,7 @@ export const site = {
   ],
 
   // Contact forms post to Web3Forms when VITE_WEB3FORMS_KEY is set (see README).
-  web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
+  web3formsKey: import.meta.env?.VITE_WEB3FORMS_KEY || '',
 
   // Shows small "Placeholder" tags on content still to be replaced. Set false for launch.
   showPlaceholderTags: true,
